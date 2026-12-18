@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<p>Signed in as <b>{{ user.username }}</b></p>
+<div class="cards">{% for k,v in stats.items() %}<div class="card">{{ k }}<h2>{{ v }}</h2></div>{% endfor %}</div>
+<form method="post" action="/not-me" style="display:inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button>This wasn't me</button></form>
+<form method="post" action="/logout" style="display:inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button>Log out</button></form>
+<div class="scroll"><table><tr><th>Time (UTC)</th><th>IP</th><th>Country</th><th>Device</th><th>Result</th><th>Risk</th><th>Why</th></tr>
+{% for e in events %}<tr class="{{ 'risk' if e.score >= alert_at }}"><td>{{ e.ts[:19].replace("T"," ") }}</td><td>{{ e.ip }}</td>
+<td>{{ e.country or "-" }}</td><td title="{{ e.device }}">{{ e.device[:30] }}</td><td>{{ e.status }}</td><td>{{ e.score }}</td><td>{{ e.reasons }}</td></tr>{% endfor %}
+</table></div>{% endblock %}

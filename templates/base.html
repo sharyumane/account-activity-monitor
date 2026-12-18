@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Account Activity Monitor</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:900px;margin:30px auto;padding:0 16px;background:#f6f7f9;color:#1c2430}
+input,button{padding:9px;margin:4px 0;font-size:1rem}
+.msg{background:#fff3cd;padding:10px;border-radius:6px}
+.cards{display:flex;gap:12px}.card{background:#fff;padding:14px;border-radius:8px;flex:1}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;background:#fff}
+td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left;font-size:.9rem}
+tr.risk{background:#fde2e1}
+</style></head><body><h1>Account Activity Monitor</h1>
+{% for m in get_flashed_messages() %}<p class="msg">{{ m }}</p>{% endfor %}
+{% block body %}{% endblock %}</body></html>

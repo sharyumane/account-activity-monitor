@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<h2>{{ {"login":"Log in","signup":"Sign up","reset":"Set a new password"}[mode] }}</h2>
+<form method="post"><input type="hidden" name="csrf" value="{{ csrf }}">
+{% if mode != "reset" %}<input name="username" placeholder="Username" required><br>{% endif %}
+<input type="password" name="password" placeholder="{{ 'New password' if mode=='reset' else 'Password' }}" required><br>
+{% if need_code %}<input name="code" placeholder="6-digit code" inputmode="numeric" required><br>{% endif %}
+<button>Submit</button></form>
+{% if mode=="login" %}<p><a href="/signup">Create an account</a></p>{% elif mode=="signup" %}<p><a href="/login">Log in</a></p>{% endif %}
+{% endblock %}
